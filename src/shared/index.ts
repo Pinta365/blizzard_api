@@ -11,6 +11,7 @@ export type {
     KeyNameId,
     LinkSelfHref,
     Locales,
+    LocalizedName,
     LocalizedString,
     NamedRef,
     NameId,

@@ -1,5 +1,5 @@
 import type { ApiContext } from "../../shared/index.ts";
-import type { KeyNameId, LinkSelfHref, LocalizedString, TypeName } from "../../shared/index.ts";
+import type { KeyNameId, LinkSelfHref, LocalizedName, LocalizedString, TypeName } from "../../shared/index.ts";
 
 export interface Quests extends LinkSelfHref {
     categories: {
@@ -15,7 +15,7 @@ export interface Quests extends LinkSelfHref {
 
 export interface Quest extends LinkSelfHref {
     id: number;
-    title: LocalizedString;
+    title: LocalizedName;
     category?: KeyNameId;
     area?: KeyNameId;
     description: LocalizedString;
@@ -57,7 +57,7 @@ export interface QuestAreas extends LinkSelfHref {
 
 export interface QuestArea extends LinkSelfHref {
     id: number;
-    area: LocalizedString;
+    area: LocalizedName;
     quests: KeyNameId[];
 }
 

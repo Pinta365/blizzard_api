@@ -6,7 +6,15 @@
 
 import type { ApiContext } from "../../shared/index.ts";
 
-import type { Asset, KeyId, KeyNameId, LinkSelfHref, LocalizedString, NamedRef } from "../../shared/index.ts";
+import type {
+    Asset,
+    KeyId,
+    KeyNameId,
+    LinkSelfHref,
+    LocalizedName,
+    LocalizedString,
+    NamedRef,
+} from "../../shared/index.ts";
 
 export interface AchievementCategories extends LinkSelfHref {
     categories: KeyNameId[];
@@ -27,7 +35,7 @@ export interface AggregatesByFaction {
 
 export interface AchievementCategory extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
+    name: LocalizedName;
     achievements?: KeyNameId[];
     parent_category?: KeyNameId;
     /** Absent when the category has no subcategories. */
@@ -44,8 +52,8 @@ export interface Achievements extends LinkSelfHref {
 export interface Achievement extends LinkSelfHref {
     id: number;
     category: KeyNameId;
-    name: LocalizedString;
-    description: LocalizedString;
+    name: LocalizedName;
+    description: LocalizedName;
     points: number;
     is_account_wide: boolean;
     criteria?: {

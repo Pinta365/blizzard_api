@@ -1,6 +1,6 @@
 import type { ApiContext } from "../../shared/index.ts";
 import { search } from "../search.ts";
-import type { KeyNameId, LinkSelfHref, LocalizedString, TypeName } from "../../shared/index.ts";
+import type { KeyNameId, LinkSelfHref, LocalizedName, LocalizedString, TypeName } from "../../shared/index.ts";
 import type { Search, SearchParameters } from "../search.ts";
 
 export interface RealmList extends KeyNameId {
@@ -16,7 +16,7 @@ export interface Realm extends LinkSelfHref {
     connected_realm: {
         href: string;
     };
-    name: LocalizedString;
+    name: LocalizedName;
     category: LocalizedString;
     locale: string;
     timezone: string;

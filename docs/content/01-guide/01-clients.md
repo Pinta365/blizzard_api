@@ -36,7 +36,11 @@ A locale is always sent. Without `locale`, the region's main locale is used:
 | `tw` | `zh_TW` |
 | `cn` | `zh_CN` |
 
-Localized fields (`name`, `description`, ...) are therefore always strings.
+Localized fields (`name`, `description`, ...) are therefore strings, with one exception: entries that have no
+translation in the requested locale. Placeholder entries (often named "[PH] ...") and a few others are only named in
+English, so in other locales, including the `kr` and `tw` defaults, their name is `null`. Reference names
+(`{ key, name, id }`) and the names of game data entries such as mounts, pets, spells, items, quests, achievements and
+realms are typed `LocalizedName` (`string | null`) for this reason.
 
 :::note[China]
 `cn` needs an API client registered in China. Credentials from <https://develop.battle.net> are refused there.

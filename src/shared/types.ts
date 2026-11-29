@@ -84,13 +84,20 @@ export interface LinkSelfHref {
 export type LocalizedString = string;
 
 /**
+ * The localized name of a game data entry. It is `null` when the entry has no translation in the requested locale:
+ * placeholder entries (often named "[PH] ...") and some untranslated ones are only named in English, so in other
+ * locales (for example de_DE or ko_KR) their name is `null`.
+ */
+export type LocalizedName = LocalizedString | null;
+
+/**
  * Represents an object with a key (link), ID and LocalizedString name.
  */
 export interface KeyNameId {
     key: {
         href: string;
     };
-    name: LocalizedString;
+    name: LocalizedName;
     id: number;
 }
 
@@ -99,7 +106,7 @@ export interface KeyNameId {
  */
 export interface NamedRef {
     key: Href;
-    name: string;
+    name: LocalizedName;
     id: number;
 }
 
@@ -110,7 +117,7 @@ export interface KeyName {
     key: {
         href: string;
     };
-    name: LocalizedString;
+    name: LocalizedName;
 }
 
 /**
@@ -127,7 +134,7 @@ export interface KeyId {
  * Represents an object with LocalizedString name and ID.
  */
 export interface NameId {
-    name: LocalizedString;
+    name: LocalizedName;
     id: number;
 }
 

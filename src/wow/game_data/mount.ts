@@ -1,6 +1,6 @@
 import type { ApiContext } from "../../shared/index.ts";
 import { search } from "../search.ts";
-import type { KeyId, KeyNameId, LinkSelfHref, LocalizedString, TypeName } from "../../shared/index.ts";
+import type { KeyId, KeyNameId, LinkSelfHref, LocalizedName, LocalizedString, TypeName } from "../../shared/index.ts";
 import type { Search, SearchParameters } from "../search.ts";
 
 export interface Mounts extends LinkSelfHref {
@@ -9,7 +9,7 @@ export interface Mounts extends LinkSelfHref {
 
 export interface Mount extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
+    name: LocalizedName;
     creature_displays: KeyId[];
     /** null for mounts without a description. */
     description: LocalizedString | null;

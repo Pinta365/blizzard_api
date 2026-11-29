@@ -2,7 +2,8 @@
 #
 # Weekly check that the library still matches the live Blizzard API: runs the smoke test against every endpoint,
 # then compares the saved responses with the declared types (check:types) and lists undeclared fields
-# (check:fields). If anything fails, it opens an issue labelled "api-drift", or comments on the open one.
+# (check:fields). It then runs the smoke test and type check again in a non-English locale (de_DE), where untranslated
+# names come back as null. If anything fails, it opens an issue labelled "api-drift", or comments on the open one.
 #
 # Needs repository secrets BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET (an API client from
 # https://develop.battle.net/access/clients). Only app-token endpoints are tested; no user token is used.
@@ -56,18 +57,24 @@ jobs:
                   NO_COLOR=1 deno task smoke > smoke.log 2>&1; smoke=$?
                   NO_COLOR=1 deno task check:types > types.log 2>&1; types=$?
                   NO_COLOR=1 deno task check:fields > fields.log 2>&1; fields=$?
+                  # Again in a non-English locale: untranslated names are null there.
+                  BLIZZARD_LOCALE=de_DE NO_COLOR=1 deno task smoke > smoke-de.log 2>&1; smoke_de=$?
+                  NO_COLOR=1 deno task check:types > types-de.log 2>&1; types_de=$?
                   rm -f .env
                   # The artifact is public: keep the test character's name, guild and guildmates out of it.
                   rm -f fixtures/wowForever.character*.json fixtures/wowForever.guild*.json
                   echo "smoke=$smoke" >> "$GITHUB_OUTPUT"
                   echo "types=$types" >> "$GITHUB_OUTPUT"
                   echo "fields=$fields" >> "$GITHUB_OUTPUT"
+                  echo "locale=$((smoke_de || types_de))" >> "$GITHUB_OUTPUT"
                   {
                       echo "## API drift check"
                       echo
                       echo "- Smoke test: $(tail -n 1 smoke.log)"
                       echo "- Types: $(tail -n 1 types.log)"
                       echo "- Fields: $(tail -n 1 fields.log)"
+                      echo "- Smoke test (de_DE): $(tail -n 1 smoke-de.log)"
+                      echo "- Types (de_DE): $(tail -n 1 types-de.log)"
                   } >> "$GITHUB_STEP_SUMMARY"
 
             - name: Upload logs and responses
@@ -79,11 +86,13 @@ jobs:
                       smoke.log
                       types.log
                       fields.log
+                      smoke-de.log
+                      types-de.log
                       fixtures/
                   retention-days: 14
 
             - name: Report drift
-              if: steps.checks.outputs.smoke != '0' || steps.checks.outputs.types != '0' || steps.checks.outputs.fields != '0'
+              if: steps.checks.outputs.smoke != '0' || steps.checks.outputs.types != '0' || steps.checks.outputs.fields != '0' || steps.checks.outputs.locale != '0'
               env:
                   GH_TOKEN: ${{ github.token }}
                   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -103,6 +112,12 @@ jobs:
                       echo "### Undeclared fields (\`deno task check:fields\`)"
                       echo '```'
                       grep -vE "^(Task|Download) " fields.log | head -c 20000
+                      echo '```'
+                      echo "### de_DE locale (smoke test and types)"
+                      echo '```'
+                      grep -E " FAIL " smoke-de.log | head -n 50
+                      tail -n 1 smoke-de.log
+                      grep -vE "^(Task|Download) " types-de.log | head -c 20000
                       echo '```'
                   } > report.md
 

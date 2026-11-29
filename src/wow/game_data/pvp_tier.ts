@@ -1,5 +1,5 @@
 import type { ApiContext } from "../../shared/index.ts";
-import type { Asset, KeyId, KeyNameId, LinkSelfHref, LocalizedString } from "../../shared/index.ts";
+import type { Asset, KeyId, KeyNameId, LinkSelfHref, LocalizedName } from "../../shared/index.ts";
 
 export interface PvpTierMedia extends LinkSelfHref {
     assets: Asset[];
@@ -12,7 +12,7 @@ export interface PvpTiers extends LinkSelfHref {
 
 export interface PvpTier extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
+    name: LocalizedName;
     min_rating: number;
     max_rating: number;
     media: KeyId;

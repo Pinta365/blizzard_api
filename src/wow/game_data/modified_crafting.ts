@@ -1,5 +1,5 @@
 import type { ApiContext } from "../../shared/index.ts";
-import type { Href, KeyNameId, LinkSelfHref, LocalizedString } from "../../shared/index.ts";
+import type { Href, KeyNameId, LinkSelfHref, LocalizedName } from "../../shared/index.ts";
 
 export interface ModifiedCraftingParents extends LinkSelfHref {
     categories: {
@@ -13,27 +13,27 @@ export interface ModifiedCraftingParents extends LinkSelfHref {
 export interface ModifiedCraftingCategories extends LinkSelfHref {
     categories: {
         key: Href;
-        name?: string;
+        name?: LocalizedName;
         id: number;
     }[];
 }
 
 export interface ModifiedCraftingCategory extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
+    name: LocalizedName;
 }
 
 export interface ModifiedCraftingSlotTypes extends LinkSelfHref {
     slot_types: {
         key: Href;
-        name?: string;
+        name?: LocalizedName;
         id: number;
     }[];
 }
 
 export interface ModifiedCraftingSlotType extends LinkSelfHref {
     id: number;
-    description: LocalizedString;
+    description: LocalizedName;
     compatible_categories: KeyNameId[];
 }
 

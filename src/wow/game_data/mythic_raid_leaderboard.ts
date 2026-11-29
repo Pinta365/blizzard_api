@@ -1,5 +1,5 @@
 import type { ApiContext } from "../../shared/index.ts";
-import type { Href, LinkSelfHref } from "../../shared/index.ts";
+import type { Href, LinkSelfHref, LocalizedName } from "../../shared/index.ts";
 
 export interface MythicRaidLeaderboard extends LinkSelfHref {
     slug: string;
@@ -9,7 +9,7 @@ export interface MythicRaidLeaderboard extends LinkSelfHref {
             name: string;
             id: number;
             realm: {
-                name: null;
+                name: LocalizedName;
                 id: number;
                 slug: string;
             };
