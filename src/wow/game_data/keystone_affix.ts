@@ -1,5 +1,5 @@
 import type { ApiContext } from "../../shared/index.ts";
-import type { Asset, Href, KeyId, LinkSelfHref, LocalizedString } from "../../shared/index.ts";
+import type { Asset, Href, KeyId, LinkSelfHref, LocalizedName } from "../../shared/index.ts";
 
 export interface KeystoneAffixes extends LinkSelfHref {
     affixes: {
@@ -11,8 +11,8 @@ export interface KeystoneAffixes extends LinkSelfHref {
 
 export interface KeystoneAffix extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
-    description: LocalizedString;
+    name: LocalizedName;
+    description: LocalizedName;
     media: KeyId;
 }
 

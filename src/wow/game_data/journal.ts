@@ -5,6 +5,7 @@ import type {
     KeyId,
     KeyNameId,
     LinkSelfHref,
+    LocalizedName,
     LocalizedString,
     NamedRef,
     NameId,
@@ -39,8 +40,8 @@ export interface EncounterSection {
 
 export interface JournalEncounter extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
-    description: LocalizedString;
+    name: LocalizedName;
+    description: LocalizedName;
     creatures: {
         id: number;
         name: LocalizedString;

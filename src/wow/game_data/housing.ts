@@ -5,7 +5,7 @@
 import type { ApiContext } from "../../shared/index.ts";
 
 import { search } from "../search.ts";
-import type { Href, LinkSelfHref, NamedRef } from "../../shared/index.ts";
+import type { Href, LinkSelfHref, LocalizedName, NamedRef } from "../../shared/index.ts";
 import type { Search, SearchParameters } from "../search.ts";
 
 // Decor
@@ -33,7 +33,7 @@ export interface Fixtures extends LinkSelfHref {
 
 export interface Fixture extends LinkSelfHref {
     id: number;
-    name: string;
+    name: LocalizedName;
     /** Fixture hooks (e.g. Door, Window) on this fixture. Absent when the fixture has none. */
     hooks?: NamedRef[];
 }

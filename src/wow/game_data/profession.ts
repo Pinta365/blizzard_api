@@ -1,5 +1,13 @@
 import type { ApiContext } from "../../shared/index.ts";
-import type { Asset, KeyId, KeyNameId, LinkSelfHref, LocalizedString, TypeName } from "../../shared/index.ts";
+import type {
+    Asset,
+    KeyId,
+    KeyNameId,
+    LinkSelfHref,
+    LocalizedName,
+    LocalizedString,
+    TypeName,
+} from "../../shared/index.ts";
 
 export interface Professions extends LinkSelfHref {
     professions: KeyNameId[];
@@ -7,7 +15,7 @@ export interface Professions extends LinkSelfHref {
 
 export interface Profession extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
+    name: LocalizedName;
     description: LocalizedString;
     type: TypeName;
     media: KeyId;

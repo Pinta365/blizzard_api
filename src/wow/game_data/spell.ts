@@ -1,12 +1,13 @@
 import type { ApiContext } from "../../shared/index.ts";
 import { search } from "../search.ts";
-import type { Asset, KeyId, LinkSelfHref, LocalizedString } from "../../shared/index.ts";
+import type { Asset, KeyId, LinkSelfHref, LocalizedName, LocalizedString } from "../../shared/index.ts";
 import type { Search, SearchParameters } from "../search.ts";
 
 export interface Spell extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
-    description: LocalizedString;
+    name: LocalizedName;
+    /** null for spells without a description. */
+    description: LocalizedString | null;
     media: KeyId;
 }
 

@@ -1,5 +1,13 @@
 import type { ApiContext } from "../../shared/index.ts";
-import type { Character, KeyId, KeyNameId, LinkSelfHref, LocalizedString, TypeName } from "../../shared/index.ts";
+import type {
+    Character,
+    KeyId,
+    KeyNameId,
+    LinkSelfHref,
+    LocalizedName,
+    LocalizedString,
+    TypeName,
+} from "../../shared/index.ts";
 
 export interface CharacterAppearanceSummary extends LinkSelfHref {
     character: Character;
@@ -67,7 +75,7 @@ export interface CharacterAppearanceSummary extends LinkSelfHref {
             id: number;
         };
         choice: {
-            name?: LocalizedString;
+            name?: LocalizedName;
             id: number;
             display_order: number;
         };

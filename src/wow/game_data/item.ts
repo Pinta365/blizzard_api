@@ -1,6 +1,15 @@
 import type { ApiContext } from "../../shared/index.ts";
 import { search } from "../search.ts";
-import type { Asset, KeyId, KeyNameId, LinkSelfHref, LocalizedString, NamedRef, TypeName } from "../../shared/index.ts";
+import type {
+    Asset,
+    KeyId,
+    KeyNameId,
+    LinkSelfHref,
+    LocalizedName,
+    LocalizedString,
+    NamedRef,
+    TypeName,
+} from "../../shared/index.ts";
 import type { Search, SearchParameters } from "../search.ts";
 
 export interface ItemClasses extends LinkSelfHref {
@@ -30,7 +39,7 @@ export interface ItemSet extends LinkSelfHref {
 export interface ItemSubclass extends LinkSelfHref {
     id: number;
     item_class: NamedRef;
-    display_name: LocalizedString;
+    display_name: LocalizedName;
     verbose_name?: string;
     hide_subclass_in_tooltips?: boolean;
 }
@@ -121,6 +130,11 @@ export interface ItemPreview {
             level: number;
             display_string: LocalizedString;
         };
+        /** Present on class-restricted items. */
+        playable_classes?: {
+            links: KeyNameId[];
+            display_string: LocalizedString;
+        };
     };
     level?: {
         value: number;
@@ -165,7 +179,7 @@ export interface ItemRecipe {
 
 export interface Item extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
+    name: LocalizedName;
     quality: TypeName;
     level: number;
     required_level: number;

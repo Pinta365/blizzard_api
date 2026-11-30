@@ -1,5 +1,13 @@
 import type { ApiContext } from "../../shared/index.ts";
-import type { Asset, KeyId, KeyNameId, LinkSelfHref, LocalizedString, TypeName } from "../../shared/index.ts";
+import type {
+    Asset,
+    KeyId,
+    KeyNameId,
+    LinkSelfHref,
+    LocalizedName,
+    LocalizedString,
+    TypeName,
+} from "../../shared/index.ts";
 
 export interface Pets extends LinkSelfHref {
     pets: KeyNameId[];
@@ -7,13 +15,13 @@ export interface Pets extends LinkSelfHref {
 
 export interface Pet extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
+    name: LocalizedName;
     battle_pet_type: {
         id: number;
         type: string;
         name: LocalizedString;
     };
-    description: LocalizedString;
+    description: LocalizedName;
     is_capturable: boolean;
     is_tradable: boolean;
     is_battlepet: boolean;
@@ -43,7 +51,7 @@ export interface PetAbilities extends LinkSelfHref {
 
 export interface PetAbility extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
+    name: LocalizedName;
     battle_pet_type: {
         id: number;
         type: string;

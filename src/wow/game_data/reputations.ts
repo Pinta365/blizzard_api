@@ -1,5 +1,5 @@
 import type { ApiContext } from "../../shared/index.ts";
-import type { KeyId, KeyNameId, LinkSelfHref, LocalizedString, TypeName } from "../../shared/index.ts";
+import type { KeyId, KeyNameId, LinkSelfHref, LocalizedName, LocalizedString, TypeName } from "../../shared/index.ts";
 
 export interface ReputationFactions extends LinkSelfHref {
     factions: KeyNameId[];
@@ -8,7 +8,7 @@ export interface ReputationFactions extends LinkSelfHref {
 
 export interface ReputationFaction extends LinkSelfHref {
     id: number;
-    name: LocalizedString;
+    name: LocalizedName;
     description: LocalizedString;
     reputation_tiers: KeyId;
     /** Present for header factions, which group the sub-factions in `factions`. */
