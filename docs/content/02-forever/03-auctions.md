@@ -3,7 +3,7 @@ title: Auctions
 description: Auction houses, auctions, commodities and missing item data.
 ---
 
-*Last checked 2026-11-09.*
+*Last checked 2026-12-01.*
 
 Auction data has been served since 6 November 2026.
 
@@ -21,7 +21,7 @@ const commodities = await client.wowForever.auctionHouseCommodities(2, houseId);
 
 | Path | Returns |
 | :- | :- |
-| `/data/wow/ruleset/{id}/auctions/` | The auction houses. The trailing slash is required. |
+| `/data/wow/ruleset/{id}/auctions/` | The auction houses. The trailing slash is required (`.../auctions/index` works too). |
 | `/data/wow/ruleset/{id}/auctions/{houseId}` | The house's auctions. |
 | `/data/wow/ruleset/{id}/auctions/{houseId}/commodities` | The house's commodities. |
 
@@ -40,7 +40,7 @@ The entries have the Retail shape:
 
 There is no seller or owner, as on Retail.
 
-Some houses are empty and have no `auctions` field (112, 115 and 118 so far). The busiest hold 50,000–70,000 auctions, about 9 MB per response.
+Some houses are empty and have no `auctions` field: 112, 115 and 118, since launch. The busiest hold 50,000–70,000 auctions, about 9 MB per response. In EU, all houses together held about 1 million auctions and 800,000 commodities at the end of November.
 
 ## Missing item data
 

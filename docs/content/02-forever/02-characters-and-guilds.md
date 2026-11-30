@@ -3,7 +3,7 @@ title: Characters and guilds
 description: Realmless character names, when characters appear in the API, media, and guilds.
 ---
 
-*Last checked 2026-11-16.*
+*Last checked 2026-12-01.*
 
 ## Names
 
@@ -16,7 +16,7 @@ const gear = await client.wowForever.characterEquipments("Anduin", "Wrynn");
 
 The library builds the slug and URL-encodes it, so names with accents work as they are (`"Pröudmoore"`). Every slug seen so far follows the rule, including names like `sédexus-shimizu`.
 
-The profile has `surname` and `ruleset` instead of `realm`. `active_spec` and `active_title` are absent.
+The profile has `surname` and `ruleset` instead of `realm`. `active_spec` is absent. `active_title` is there only when the character has chosen a title. `average_item_level` and `equipped_item_level` are missing on some characters, even with items equipped, so the types make them optional.
 
 ## When characters appear
 
@@ -25,6 +25,16 @@ A character only appears in the API **from level 10, and only after logging out*
 The profile updates on logout, usually within seconds. All values are a snapshot of that moment: the level, gear and [statistics](04-character-statistics.md) as they were when the character logged out.
 
 The account summary is cached separately. It can show an older level than the profile, from minutes to many hours behind.
+
+A character's endpoints also return 404 when the player has turned off **Community Sites and Apps** in their Battle.net account settings (Privacy, Game Data & Profile), even though the character still shows in guild rosters. This was reported on the API forum.
+
+## Hunter pets
+
+`characterHunterPets` lists a hunter's pets: name, level, creature, slot and which one `is_active`. For other classes it returns 404.
+
+```ts
+const { hunter_pets } = await client.wowForever.characterHunterPets("Anduin", "Wrynn");
+```
 
 ## Character media
 
@@ -58,6 +68,6 @@ Checked on 13 level 60 characters, on Normal and PvP, in EU and US:
 - **Professions**: a primary profession can have a `specialization`, such as `{ name: "Gnomish Engineer" }`.
 - **PvP summary**: `pvp_map_statistics` lists battlegrounds played, won and lost, once the character has played one. `pvp_rank` is 0.
 - **Encounters**: `characterEncounterRaids` and `characterEncounterDungeons` are empty, even at level 60.
-- **Titles** appear on some characters (one or two each); most have none yet.
+- **Titles** appear on some characters (one or two each); most have none yet. A chosen title is the profile's `active_title`.
 - **PvP ranks**: some characters have a `pvp_rank` above 0.
 - **Poisons**: a weapon enchantment from a rogue poison has `charges`. Its `display_string` contains raw game text, e.g. `Instant Poison VI (85 |4Charge:Charges;)`.
