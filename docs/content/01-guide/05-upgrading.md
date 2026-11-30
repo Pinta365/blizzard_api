@@ -7,13 +7,13 @@ description: Changes that may need code changes, per version.
 
 - In locales other than English, entries without a translation return `name: null` (see [Regions and locales](01-clients.md#regions-and-locales)). The `name` of references (`KeyNameId`, `NamedRef`, `KeyName`, `NameId`) and the observed fields of game data entries (for example `Mount.name`, `Item.name`, `Spell.name`, `Quest.title`, `Achievement.name` and `description`, `Realm.name`) are now `LocalizedName` (`string | null`). Code that uses them as strings must handle `null`.
 - `Spell.description` is `null` for spells without a description, in every locale.
-- 0.8.8: `ForeverCharacterProfile.average_item_level` and `equipped_item_level` are optional.
 
 ## From 0.7 to 0.8
 
 - New `wowForever` client for WoW: Forever (see the [Forever notes](../02-forever/_index.md)).
 - Retail `Item.preview_item.stats`, `requirements` and `durability` are optional: the API omits them for items without them, such as companion pets.
 - 0.8.3: `Item.preview_item.binding` and `requirements.level` are optional, because recipe items have neither.
+- 0.8.8: `ForeverCharacterProfile.average_item_level` and `equipped_item_level` are optional.
 
 ## From 0.6 to 0.7
 

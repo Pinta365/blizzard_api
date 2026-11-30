@@ -3,7 +3,7 @@ title: Basics
 description: Forever namespaces, regions and rulesets.
 ---
 
-*Last checked 2026-11-09.*
+*Last checked 2026-12-01.*
 
 ## Namespaces
 
@@ -54,3 +54,5 @@ A ruleset has `id`, `name`, `status` (`UP` or `DOWN`) and a link to its [auction
 ## Game data gaps
 
 Some indexes are empty: heirlooms, journal expansions, instances and encounters, and pet abilities. Item data is incomplete too: many items listed on the auction house return 404. See [Auctions](03-auctions.md#missing-item-data).
+
+In locales other than English, entries without a translation (mostly placeholders) have `name: null`, as on Retail. The default locales of `kr` and `tw` are not English. See [Regions and locales](../01-guide/01-clients.md#regions-and-locales).

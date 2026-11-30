@@ -8,18 +8,18 @@ description: "What the undocumented WoW: Forever API does, as far as we've found
 Blizzard hasn't documented the WoW: Forever API. These notes come from testing the live API since launch on 4 November 2026, and comparing it with the game. They can be wrong or out of date, and the API can change without notice. Each page says when it was last checked.
 :::
 
-| Area | Status (checked 2026-11-16) | Library |
+| Area | Status (checked 2026-12-01) | Library |
 | :- | :- | :- |
 | Game data (static) | Works, current version `1.60.1_70399` | Most game data endpoints |
 | Rulesets | Work; they replace realms | `rulesets`, `ruleset` |
 | Characters | Work from level 10, after a logout | `character*` |
 | Character media | Works, but lags behind the profile | `characterMedia` |
+| Hunter pets | Work for hunters (404 for other classes) | `characterHunterPets` |
 | Guilds | Work, looked up by slug; crests on some | `guild`, `guildRoster`, `guildActivity`, `guildAchievements` |
 | Auctions | Work, per auction house | `auctionHouses`, `auctionHouse`, `auctionHouseCommodities` |
 | Account profile | Works with a user token | `account*` |
 | Realms, connected realms | 404 | Not included |
 | WoW Token, PvP and Mythic+ seasons | 404 | Not included |
-| Hunter pets | 404 | Not included |
 | China (`cn`) | Needs a China API client | |
 
 The pages:
