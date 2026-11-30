@@ -6,6 +6,7 @@ description: Changes that may need code changes, per version.
 ## From 0.8 to 0.9
 
 - In locales other than English, entries without a translation return `name: null` (see [Regions and locales](01-clients.md#regions-and-locales)). The `name` of references (`KeyNameId`, `NamedRef`, `KeyName`, `NameId`) and the observed fields of game data entries (for example `Mount.name`, `Item.name`, `Spell.name`, `Quest.title`, `Achievement.name` and `description`, `Realm.name`) are now `LocalizedName` (`string | null`). Code that uses them as strings must handle `null`.
+- `Spell.description` is `null` for spells without a description, in every locale.
 - 0.8.8: `ForeverCharacterProfile.average_item_level` and `equipped_item_level` are optional.
 
 ## From 0.7 to 0.8

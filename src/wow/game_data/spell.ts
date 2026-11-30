@@ -6,7 +6,8 @@ import type { Search, SearchParameters } from "../search.ts";
 export interface Spell extends LinkSelfHref {
     id: number;
     name: LocalizedName;
-    description: LocalizedString;
+    /** null for spells without a description. */
+    description: LocalizedString | null;
     media: KeyId;
 }
 
