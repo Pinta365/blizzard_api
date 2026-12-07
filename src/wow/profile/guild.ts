@@ -20,6 +20,8 @@ export interface GuildReference {
     key: Href;
     name: string;
     id: number;
+    /** The guild's URL slug. Absent in data from before December 2026, and in Classic. */
+    slug?: string;
     realm: {
         key: Href;
         name: LocalizedString;
@@ -33,6 +35,8 @@ export interface Guild extends LinkSelfHref {
     key?: Href;
     id: number;
     name: string;
+    /** The guild's URL slug. Absent in data from before December 2026, and in Classic. */
+    slug?: string;
     faction: TypeName;
     achievement_points?: number;
     member_count?: number;
@@ -104,6 +108,8 @@ export interface GuildRosterMemberCharacter {
     key: Href;
     name: string;
     id: number;
+    /** The character's URL slug. Absent in data from before December 2026, and in Classic. */
+    slug?: string;
     realm: {
         key: Href;
         id: number;

@@ -8,6 +8,7 @@ import type {
     LocalizedName,
     LocalizedString,
     NamedRef,
+    NameId,
     TypeName,
 } from "../../shared/index.ts";
 import type { Search, SearchParameters } from "../search.ts";
@@ -73,11 +74,13 @@ export interface ItemPreview {
             display_string: LocalizedString;
             damage_class: TypeName;
         }[];
-        attack_speed: {
+        /** Absent for ammunition. */
+        attack_speed?: {
             value: number;
             display_string: LocalizedString;
         };
-        dps: {
+        /** Absent for ammunition. */
+        dps?: {
             value: number;
             display_string: LocalizedString;
         };
@@ -115,7 +118,14 @@ export interface ItemPreview {
     /** Absent for items without spells. */
     spells?: {
         spell: KeyNameId;
-        description: LocalizedString;
+        /** `null` for spells without a description. */
+        description: LocalizedString | null;
+        display_color?: {
+            r: number;
+            g: number;
+            b: number;
+            a: number;
+        };
     }[];
     /** Absent for items without requirements. */
     requirements?: {
@@ -135,6 +145,35 @@ export interface ItemPreview {
             links: KeyNameId[];
             display_string: LocalizedString;
         };
+        /** Present on race-restricted items. */
+        playable_races?: {
+            links: KeyNameId[];
+            display_string: LocalizedString;
+        };
+        /** Present on items that require a reputation ("Requires Timbermaw Hold - Honored"). */
+        reputation?: {
+            faction: KeyNameId;
+            min_reputation_level: number;
+            display_string: LocalizedString;
+        };
+        /** Present on items that require a known spell ("Requires Armorsmith"). */
+        ability?: {
+            spell: KeyNameId;
+            display_string: LocalizedString;
+        };
+        /** Present on Alliance-only and Horde-only items. */
+        faction?: {
+            value: TypeName;
+            display_string: LocalizedString;
+        };
+        /** Present on items that only work during a holiday ("Requires Hallow's End"). */
+        holiday?: {
+            display_string: LocalizedString;
+        };
+        /** Present on items that only work in certain areas. */
+        areas?: NameId[];
+        /** Present on items that only work on one map. */
+        map?: NameId;
     };
     level?: {
         value: number;
@@ -156,6 +195,75 @@ export interface ItemPreview {
     };
     /** Present on some items, such as companion pets. */
     is_subclass_hidden?: boolean;
+    /** Present on items that belong to an item set. */
+    set?: ItemPreviewSet;
+    /** Present on crafted items whose stats can be chosen. */
+    modified_crafting_stat?: {
+        id: number;
+        type: string;
+        name: LocalizedString;
+    }[];
+    modified_appearance_id?: number;
+    /** Present on shields. */
+    shield_block?: {
+        value: number;
+        display: {
+            display_string: LocalizedString;
+            color: {
+                r: number;
+                g: number;
+                b: number;
+                a: number;
+            };
+        };
+    };
+    /** Present on items with gem sockets. */
+    sockets?: {
+        socket_type: TypeName;
+    }[];
+    socket_bonus?: LocalizedString;
+    /** Present on gems and artifact relics. */
+    gem_properties?: {
+        /** Absent for artifact relics. */
+        effect?: LocalizedString;
+        /** Present on artifact relics. */
+        relic_type?: LocalizedString;
+    };
+    /** Present on bags. */
+    container_slots?: {
+        value: number;
+        display_string: LocalizedString;
+    };
+    /** Present on items with a limited number of uses. */
+    charges?: {
+        value: number;
+        display_string: LocalizedString;
+    };
+    /** Present on items that expire. */
+    expiration_time_left?: {
+        value: number;
+        display_string: LocalizedString;
+    };
+    /** The label under the item's name. */
+    name_description?: {
+        display_string: LocalizedString;
+        color: {
+            r: number;
+            g: number;
+            b: number;
+            a: number;
+        };
+    };
+    /** Tooltip line on items that can only be carried in limited numbers. */
+    limit_category?: LocalizedString;
+    /** Tooltip line on conjured items. */
+    conjured?: LocalizedString;
+    /** Tooltip line on crafting reagents. */
+    crafting_reagent?: LocalizedString;
+    /** Tooltip line on toys. */
+    toy?: LocalizedString;
+    /** Tooltip line on legacy items. */
+    legacy?: LocalizedString;
     sell_price?: {
         value: number;
         display_strings: {
@@ -165,6 +273,30 @@ export interface ItemPreview {
             copper: string;
         };
     };
+}
+
+/** The item set an item belongs to, as its tooltip shows it. */
+export interface ItemPreviewSet {
+    item_set: KeyNameId;
+    items: {
+        item: KeyNameId;
+    }[];
+    /** Absent on some legacy sets. */
+    effects?: {
+        display_string: LocalizedString;
+        required_count: number;
+    }[];
+    /** Present on sets whose bonuses require a profession. */
+    requirements?: {
+        skill?: {
+            profession: KeyNameId;
+            level: number;
+            display_string: LocalizedString;
+        };
+    };
+    /** Tooltip line on legacy sets. */
+    legacy?: LocalizedString;
+    display_string: LocalizedString;
 }
 
 /** What a recipe makes: the crafted item and its reagents. */
@@ -197,6 +329,15 @@ export interface Item extends LinkSelfHref {
     preview_item: ItemPreview;
     purchase_quantity: number;
     appearances?: KeyId[];
+    /** Present on reagents used in modified crafting. */
+    modified_crafting?: {
+        id: number;
+        category: KeyNameId;
+        description?: LocalizedString;
+        bonus_list?: {
+            id: number;
+        }[];
+    };
 }
 
 export interface ItemMedia extends LinkSelfHref {

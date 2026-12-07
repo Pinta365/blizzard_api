@@ -55,6 +55,7 @@ export type {
     ItemClasses,
     ItemMedia,
     ItemPreview,
+    ItemPreviewSet,
     ItemRecipe,
     ItemSet,
     ItemSets,
