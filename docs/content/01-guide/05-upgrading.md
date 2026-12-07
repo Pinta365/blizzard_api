@@ -7,6 +7,8 @@ description: Changes that may need code changes, per version.
 
 - In locales other than English, entries without a translation return `name: null` (see [Regions and locales](01-clients.md#regions-and-locales)). The `name` of references (`KeyNameId`, `NamedRef`, `KeyName`, `NameId`) and the observed fields of game data entries (for example `Mount.name`, `Item.name`, `Spell.name`, `Quest.title`, `Achievement.name` and `description`, `Realm.name`) are now `LocalizedName` (`string | null`). Code that uses them as strings must handle `null`.
 - `Spell.description` is `null` for spells without a description, in every locale.
+- 0.9.1: `Item.preview_item.weapon.attack_speed` and `dps` are optional, because ammunition has neither. `Item.preview_item.spells[].description` can be `null`.
+- 0.9.1: Retail characters and guilds have an optional `slug`, and `CharacterStatistics` has optional `movement_speed`, `stagger`, `speed.value` and `avoidance.value`. The API only returns the new character statistics for characters that have logged in since December 2, 2026. Classic does not return these fields.
 
 ## From 0.7 to 0.8
 

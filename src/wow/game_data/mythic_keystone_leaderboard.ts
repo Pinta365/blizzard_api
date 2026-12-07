@@ -33,6 +33,8 @@ export interface MythicKeystoneLeaderboard extends LinkSelfHref {
             profile: {
                 name: string;
                 id: number;
+                /** The character's URL slug. Absent in data from before December 2026, and in Classic. */
+                slug?: string;
                 realm: {
                     key: {
                         href: string;

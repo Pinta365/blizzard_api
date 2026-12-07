@@ -9,6 +9,8 @@ export interface StatRating {
 
 export interface StatRatingBonus {
     rating_bonus: number;
+    /** The total in percent. Absent for characters that have not logged in since December 2, 2026. */
+    value?: number;
     rating_normalized: number;
 }
 
@@ -17,6 +19,8 @@ export interface CharacterStatistics extends LinkSelfHref {
     power: number;
     power_type: KeyNameId;
     speed: StatRatingBonus;
+    /** Movement speed in percent, e.g. 100. Absent for characters that have not logged in since December 2, 2026, and in Classic. */
+    movement_speed?: number;
     strength: {
         base: number;
         effective: number;
@@ -64,6 +68,8 @@ export interface CharacterStatistics extends LinkSelfHref {
     dodge: StatRating;
     parry: StatRating;
     block: StatRating;
+    /** Absent for characters that have not logged in since December 2, 2026, and in Classic. */
+    stagger?: number;
     ranged_crit: StatRating;
     ranged_haste: StatRating;
     spell_haste: StatRating;

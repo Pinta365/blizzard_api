@@ -21,6 +21,8 @@ export interface CharacterProfile extends LinkSelfHref {
         key: Href;
         name: LocalizedString;
         id: number;
+        /** The guild's URL slug. Absent in data from before December 2026, and in Classic. */
+        slug?: string;
         realm: CharacterRealm;
         faction: TypeName;
     };
