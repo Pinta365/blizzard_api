@@ -136,6 +136,11 @@ export interface characterEquipments extends LinkSelfHref {
                 level: number;
                 display_string: LocalizedString;
             };
+            /** Present on items that require a known spell ("Requires Gnome Engineer"). */
+            ability?: {
+                spell: KeyNameId;
+                display_string: LocalizedString;
+            };
         };
         set?: {
             item_set: KeyNameId;

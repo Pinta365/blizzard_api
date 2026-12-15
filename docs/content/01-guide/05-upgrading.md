@@ -9,6 +9,7 @@ description: Changes that may need code changes, per version.
 - `Spell.description` is `null` for spells without a description, in every locale.
 - 0.9.1: `Item.preview_item.weapon.attack_speed` and `dps` are optional, because ammunition has neither. `Item.preview_item.spells[].description` can be `null`.
 - 0.9.1: Retail characters and guilds have an optional `slug`, and `CharacterStatistics` has optional `movement_speed`, `stagger`, `speed.value` and `avoidance.value`. The API only returns the new character statistics for characters that have logged in since December 2, 2026. Classic does not return these fields.
+- 0.9.2: `CharacterEquipment.equipped_items[].requirements` has an optional `ability`, for items that require a known spell, such as Gnome Engineer.
 
 ## From 0.7 to 0.8
 
