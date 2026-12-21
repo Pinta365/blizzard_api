@@ -126,7 +126,8 @@ export interface Sc2LegacyLadder {
         losses: number;
         highestRank: number;
         previousRank: number;
-        favoriteRaceP1: string;
+        /** Absent for some ranked players. */
+        favoriteRaceP1?: string;
     }[];
 }
 
