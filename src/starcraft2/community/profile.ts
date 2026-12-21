@@ -166,7 +166,8 @@ export interface Sc2LadderTeamMember {
     region: number;
     displayName: string;
     clanTag?: string;
-    favoriteRace: string;
+    /** Absent for some ranked players. */
+    favoriteRace?: string;
 }
 
 export interface Sc2LadderTeam {
@@ -175,7 +176,8 @@ export interface Sc2LadderTeam {
     points: number;
     wins: number;
     losses: number;
-    mmr: number;
+    /** Absent for some ranked teams. */
+    mmr?: number;
     joinTimestamp: number;
 }
 
